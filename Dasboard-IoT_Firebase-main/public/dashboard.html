@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<body>
+  <h1>Sensor Readings App</h1>
+  <p id="debug">Loading...</p>
+  
+  <script type="module">
+    import { auth, db } from './js/firebase-config.js';
+    import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/9.15.0/firebase-auth.js";
+    
+    onAuthStateChanged(auth, (user) => {
+      const debug = document.getElementById('debug');
+      if (user) {
+        debug.innerText = 'Login berhasil sebagai: ' + user.email + ' (UID: ' + user.uid + ')';
+      } else {
+        debug.innerText = 'Tidak login';
+      }
+    });
+  </script>
+</body>
+</html>

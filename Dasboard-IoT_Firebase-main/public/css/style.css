@@ -1,0 +1,134 @@
+html {
+  font-family: Arial, sans-serif;
+  display: inline-block;
+  text-align: center;
+}
+
+body {
+  margin: 0;
+}
+
+.topnav {
+  overflow: hidden;
+  background-color: #0c6980;
+  color: white;
+  font-size: 1.2rem;
+  padding: 20px;
+}
+
+#authentication-bar {
+  background-color: #e3e3e3;
+  padding: 10px;
+  font-size: 0.9rem;
+}
+
+#authentication-bar a {
+  color: #0c6980;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+#authentication-bar a:hover {
+  text-decoration: underline;
+}
+
+.content-sign-in {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.cards {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
+  margin-top: 20px;
+}
+
+.card {
+  background-color: white;
+  box-shadow: 2px 2px 12px 1px rgba(140, 140, 140, 0.5);
+  padding: 20px;
+  border-radius: 10px;
+  min-width: 250px;
+  flex: 1;
+  max-width: 300px;
+}
+
+.card p {
+  font-size: 1.2rem;
+  margin: 10px 0;
+}
+
+.reading {
+  font-size: 2.5rem;
+  font-weight: bold;
+  color: #0c6980;
+}
+
+/* Login Form */
+#login-form {
+  max-width: 400px;
+  margin: 50px auto;
+  background: white;
+  padding: 30px;
+  border-radius: 10px;
+  box-shadow: 2px 2px 12px 1px rgba(140, 140, 140, 0.5);
+}
+
+.form-elements-container {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.form-elements-container label {
+  text-align: left;
+  font-weight: bold;
+  color: #0c6980;
+}
+
+.form-elements-container input {
+  padding: 12px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  font-size: 1rem;
+}
+
+.form-elements-container input:focus {
+  outline: none;
+  border-color: #0c6980;
+}
+
+#login-button {
+  background-color: #0c6980;
+  color: white;
+  padding: 14px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 1rem;
+  font-weight: bold;
+  transition: background-color 0.3s;
+}
+
+#login-button:hover {
+  background-color: #094d5e;
+}
+
+#error-message {
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .cards {
+    flex-direction: column;
+  }
+  
+  .card {
+    max-width: 100%;
+  }
+}

@@ -1,0 +1,83 @@
+<!-- Ayo belajar IoT bareng di https://exponen.id/ -->
+
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ESP IoT Firebase App</title>
+
+    <!-- Firebase Library -->
+    <script src="https://www.gstatic.com/firebasejs/8.8.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.8.1/firebase-auth.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.8.1/firebase-database.js"></script>
+
+    <script>
+      const firebaseConfig = {
+        apiKey: "AIzaSyBSE81ZpjbhuA42MQ1D2t4bV0wx7zUztgg",
+        authDomain: "dht11-firestore-bcedb.firebaseapp.com",
+        databaseURL: "https://dht11-firestore-bcedb-default-rtdb.asia-southeast1.firebasedatabase.app",
+        projectId: "dht11-firestore-bcedb",
+        storageBucket: "dht11-firestore-bcedb.firebasestorage.app",
+        messagingSenderId: "1065423254985",
+        appId: "1:1065423254985:web:c7ff5b68ff5c6db42ca418",
+      };
+
+      firebase.initializeApp(firebaseConfig);
+      const auth = firebase.auth();
+      const db = firebase.database();
+    </script>
+
+    <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.7.2/css/all.css" integrity="sha384-fnmOCqbTlWIlj8LyTjo7mOUStjsKC4pOpQbqyi7RrhN7udi9RwhKkMHpvLbHG9Sr" crossorigin="anonymous">
+    <link rel="icon" type="image/png" href="favicon.png">
+    <link rel="stylesheet" type="text/css" href="css/style.css">
+  </head>
+
+  <body>
+    <!-- TOP BAR -->
+    <div class="topnav">
+      <h1>Sensor Readings App <i class="fas fa-clipboard-list"></i></h1>
+    </div>
+
+    <!-- AUTHENTICATION BAR -->
+    <div id="authentication-bar" style="display: none;">
+      <p><span id="authentication-status">User logged in</span>
+         <span id="user-details">USEREMAIL</span>
+         <a href="/" id="logout-link">(logout)</a>
+      </p>
+    </div>
+
+    <!-- LOGIN FORM -->
+    <form id="login-form" style="display: block;">
+      <div class="form-elements-container">
+        <label for="input-email"><b>Email</b></label>
+        <input type="text" placeholder="Enter Username" id="input-email" required>
+
+        <label for="input-password"><b>Password</b></label>
+        <input type="password" placeholder="Enter Password" id="input-password" required>
+
+        <button type="submit" id="login-button">Login</button>
+        <p id="error-message" style="color:red;"></p>
+      </div>
+    </form>
+
+    <!-- CONTENT (SENSOR READINGS) - HANYA 2 CARD TEMPERATURE & HUMIDITY -->
+    <div class="content-sign-in" id="content-sign-in" style="display: none;">
+      <div class="cards">
+        <!-- TEMPERATURE -->
+        <div class="card">
+          <p><i class="fas fa-thermometer-half" style="color:#059e8a;"></i> TEMPERATURE</p>
+          <p><span class="reading"><span id="temp"></span> &deg;C</span></p>
+        </div>
+        <!-- HUMIDITY -->
+        <div class="card">
+          <p><i class="fas fa-tint" style="color:#00add6;"></i> HUMIDITY</p>
+          <p><span class="reading"><span id="hum"></span> &percnt;</span></p>
+        </div>
+      </div>
+    </div>
+
+    <script src="js/auth.js"></script>
+    <script src="js/index.js"></script>
+  </body>
+</html>
